@@ -42,7 +42,7 @@ public abstract class OrdenAudio implements Resumible{
     }
 
     public void setCantidadSesiones(int cantidadSesiones) {
-        if (cantidadSesiones < 1 || cantidadSesiones > 10){
+        if (cantidadSesiones < 1 || cantidadSesiones > 100){
             throw new IllegalArgumentException("Las sesiones deben estar entre 1 y 100.");
         }
         this.cantidadSesiones = cantidadSesiones;

@@ -15,4 +15,3 @@ public interface AudioNorteDAO {
     Artista buscarArtista(String codigo);
     void guardarArtista(Artista artista);
 }
-

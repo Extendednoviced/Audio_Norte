@@ -32,8 +32,8 @@ public class Grabacion extends OrdenAudio{
         String limpio = formato.trim();
         if (limpio.equalsIgnoreCase("mono")) {
             this.formato = "mono";
-        } else if (limpio.equalsIgnoreCase("estereo")) {
-            this.formato = "estereo";
+        } else if (limpio.equalsIgnoreCase("estéreo")) {
+            this.formato = "estéreo";
         } else {
             throw new IllegalArgumentException("Formato debe ser mono o estereo");
         }
@@ -56,6 +56,5 @@ public class Grabacion extends OrdenAudio{
     public String obtenerResumen() {
         return getCodigo() + " Grabacion: " + pista + " pistas (" + formato + ")";
     }
-
 
 }

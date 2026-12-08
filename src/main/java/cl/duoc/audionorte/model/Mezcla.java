@@ -19,7 +19,7 @@ public class Mezcla extends OrdenAudio{
         if (genero.equals("voz") || genero.equals("instrumental")) {
             this.genero = genero;
         } else {
-            System.out.println("Error: el genero debe ser voz o instrumental.");
+            throw new IllegalArgumentException("El genero debe ser voz o instrumental");
         }
     }
 
@@ -31,8 +31,7 @@ public class Mezcla extends OrdenAudio{
         if (entrega.equals("digital") || entrega.equals("masterizada")) {
             this.entrega = entrega;
         } else {
-            System.out.println("Error: la entrega debe ser digital o masterizada.");
-        }
+            throw new IllegalArgumentException("La entrega debe ser digital o masterizada");    }
     }
 
     @Override
