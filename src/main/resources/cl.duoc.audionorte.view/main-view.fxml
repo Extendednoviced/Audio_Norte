@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?><?import javafx.scene.control.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="cl.duoc.audionorte.controller.MainController" prefWidth="1020" prefHeight="650"
+            style="-fx-background-color:#f5f7fa;">
+    <top>
+        <Label text="AudioNorte · DAO / MySQL"
+               style="-fx-background-color:#164b75;-fx-text-fill:white;-fx-padding:18;-fx-font-size:21;-fx-font-weight:bold;"
+               maxWidth="Infinity"/>
+    </top>
+    <left>
+        <VBox spacing="7" prefWidth="290" style="-fx-padding:18;">
+            <Label text="Formulario" style="-fx-font-size:17;-fx-font-weight:bold;"/>
+
+            <Label text="Código (ej: AUD-0001)"/>
+            <TextField fx:id="txtCodigo"/>
+
+            <Label text="Descripción"/>
+            <TextField fx:id="txtDescripcion"/>
+
+            <Label text="Sesiones (1 - 100)"/>
+            <TextField fx:id="txtSesiones"/>
+
+            <Label text="Estado"/>
+            <ComboBox fx:id="cmbEstado" maxWidth="Infinity"/>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Artista" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <CheckBox fx:id="chkNuevoArtista" text="Nuevo" onAction="#cambiarArtista"/>
+            </HBox>
+            <ComboBox fx:id="cmbArtistas" maxWidth="Infinity"/>
+
+            <VBox fx:id="boxNuevoArtista" spacing="5" visible="false" managed="false">
+                <TextField fx:id="txtArtCodigo" promptText="Código artista (ENT-0001)"/>
+                <TextField fx:id="txtArtNombre" promptText="Nombre artista"/>
+                <TextField fx:id="txtArtCorreo" promptText="Correo artista"/>
+            </VBox>
+
+            <Label text="Tipo"/>
+            <ComboBox fx:id="cmbTipo" maxWidth="Infinity" onAction="#cambiarTipo"/>
+
+            <VBox fx:id="boxGrabacion" spacing="5">
+                <Label text="Pistas (1 - 500)"/>
+                <TextField fx:id="txtPistas"/>
+                <Label text="Formato"/>
+                <ComboBox fx:id="cmbFormato" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox fx:id="boxMezcla" spacing="5" visible="false" managed="false">
+                <Label text="Género"/>
+                <ComboBox fx:id="cmbGenero" maxWidth="Infinity"/>
+                <Label text="Entrega"/>
+                <ComboBox fx:id="cmbEntrega" maxWidth="Infinity"/>
+            </VBox>
+
+            <HBox spacing="6">
+                <Button text="Guardar" onAction="#guardar"/>
+                <Button text="Actualizar" onAction="#actualizar"/>
+            </HBox>
+            <HBox spacing="6">
+                <Button text="Avanzar" onAction="#avanzarEstado"/>
+                <Button text="Eliminar" onAction="#eliminar"/>
+                <Button text="Limpiar" onAction="#limpiar"/>
+            </HBox>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="12" style="-fx-padding:20;">
+            <HBox spacing="8">
+                <Button text="Recargar" onAction="#cargar"/>
+                <TextField fx:id="txtBuscar" promptText="Buscar por código o artista..." HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS" columnResizePolicy="CONSTRAINED_RESIZE_POLICY">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código"/>
+                    <TableColumn fx:id="colTipo" text="Tipo"/>
+                    <TableColumn fx:id="colArtista" text="Artista"/>
+                    <TableColumn fx:id="colDetalle" text="Detalle"/>
+                    <TableColumn fx:id="colEstado" text="Estado"/>
+                    <TableColumn fx:id="colFinal" text="Valor final"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+    <bottom>
+        <Label fx:id="lblEstado" text="Listo" style="-fx-padding:12;-fx-background-color:#e3ebf4;" maxWidth="Infinity"/>
+    </bottom>
+</BorderPane>
